@@ -87,3 +87,61 @@ test("shows the existing Backend error when confirmation is denied", async ({ co
   await expect(page).toHaveURL(`/?invitation=${token}`);
   expect(await context.cookies()).toEqual([]);
 });
+
+for (const authorized of [true, false]) {
+  test(`handles branch reads and writes ${authorized ? "with" : "without"} an invitation`, async ({
+    baseURL,
+    context,
+    page,
+  }) => {
+    if (authorized) {
+      await context.addCookies([{
+        name: "invitation",
+        value: token,
+        domain: new URL(baseURL!).hostname,
+        path: "/api",
+        secure: true,
+        httpOnly: true,
+        sameSite: "Lax",
+      }]);
+    }
+
+    const branches = [{ branch: "CENTRAL - Central Branch", state: "TX", zipCode: "73301" }];
+    const branchesPath = "**/api/v1/branches";
+    await page.route(branchesPath, async (route) => {
+      if (await route.request().headerValue("cookie") !== `invitation=${token}`) {
+        await route.fulfill({ status: 401, json: { message: "Unauthorized" } });
+      } else if (route.request().method() === "POST") {
+        const { branchCode, branchName, state, zipCode } = route.request().postDataJSON();
+        branches.push({ branch: `${branchCode} - ${branchName}`, state, zipCode });
+        await route.fulfill({ status: 201, json: {} });
+      } else {
+        await route.fulfill({
+          json: branches.map((branch, index) => ({ id: index + 1, ...branch })),
+        });
+      }
+    });
+
+    await page.goto("/branches");
+    if (authorized) {
+      await expect(page.getByText("CENTRAL - Central Branch")).toBeVisible();
+    } else {
+      await expect(page.getByText("Status 401: Unauthorized")).toBeVisible();
+    }
+
+    await page.goto("/branches/create");
+    await page.getByLabel("Branch Code").fill("north");
+    await page.getByLabel("Branch Name").fill("North Branch");
+    await page.getByLabel("State").fill("TX");
+    await page.getByLabel("Zip Code").fill("73301");
+    await page.getByRole("button", { name: "Create" }).click();
+
+    if (authorized) {
+      await expect(page).toHaveURL("/branches");
+      await expect(page.getByText("NORTH - North Branch")).toBeVisible();
+    } else {
+      await expect(page.getByText("Status 401: Unauthorized")).toBeVisible();
+      await expect(page).toHaveURL("/branches/create");
+    }
+  });
+}

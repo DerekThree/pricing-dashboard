@@ -48,6 +48,7 @@ export * from './invitationCreateResponse';
 export * from './invitationDeleteRequest';
 export * from './invitationListItem';
 export * from './invitationTokenRequest';
+export * from './invitationUnauthorizedResponse';
 export * from './pricingPlanCode';
 export * from './pricingPlanCodeAndName';
 export * from './pricingPlanDetail';

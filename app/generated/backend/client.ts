@@ -24,6 +24,7 @@ import type {
   InvitationDeleteRequest,
   InvitationListItem,
   InvitationTokenRequest,
+  InvitationUnauthorizedResponse,
   PricingPlanDetailResponse,
   PricingPlanListItem,
   PricingPlanOptions,
@@ -272,6 +273,11 @@ export type listBranchesResponse200 = {
   status: 200
 }
 
+export type listBranchesResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listBranchesResponse500 = {
   data: ErrorResponse
   status: 500
@@ -285,7 +291,7 @@ export type listBranchesResponse503 = {
 export type listBranchesResponseSuccess = (listBranchesResponse200) & {
   headers: Headers;
 };
-export type listBranchesResponseError = (listBranchesResponse500 | listBranchesResponse503) & {
+export type listBranchesResponseError = (listBranchesResponse401 | listBranchesResponse500 | listBranchesResponse503) & {
   headers: Headers;
 };
 
@@ -325,6 +331,11 @@ export type createBranchResponse400 = {
   status: 400
 }
 
+export type createBranchResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createBranchResponse500 = {
   data: ErrorResponse
   status: 500
@@ -338,7 +349,7 @@ export type createBranchResponse503 = {
 export type createBranchResponseSuccess = (createBranchResponse201) & {
   headers: Headers;
 };
-export type createBranchResponseError = (createBranchResponse400 | createBranchResponse500 | createBranchResponse503) & {
+export type createBranchResponseError = (createBranchResponse400 | createBranchResponse401 | createBranchResponse500 | createBranchResponse503) & {
   headers: Headers;
 };
 
@@ -374,6 +385,11 @@ export type getBranchResponse200 = {
   status: 200
 }
 
+export type getBranchResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getBranchResponse404 = {
   data: ErrorResponse
   status: 404
@@ -392,7 +408,7 @@ export type getBranchResponse503 = {
 export type getBranchResponseSuccess = (getBranchResponse200) & {
   headers: Headers;
 };
-export type getBranchResponseError = (getBranchResponse404 | getBranchResponse500 | getBranchResponse503) & {
+export type getBranchResponseError = (getBranchResponse401 | getBranchResponse404 | getBranchResponse500 | getBranchResponse503) & {
   headers: Headers;
 };
 
@@ -432,6 +448,11 @@ export type updateBranchResponse400 = {
   status: 400
 }
 
+export type updateBranchResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateBranchResponse404 = {
   data: ErrorResponse
   status: 404
@@ -450,7 +471,7 @@ export type updateBranchResponse503 = {
 export type updateBranchResponseSuccess = (updateBranchResponse200) & {
   headers: Headers;
 };
-export type updateBranchResponseError = (updateBranchResponse400 | updateBranchResponse404 | updateBranchResponse500 | updateBranchResponse503) & {
+export type updateBranchResponseError = (updateBranchResponse400 | updateBranchResponse401 | updateBranchResponse404 | updateBranchResponse500 | updateBranchResponse503) & {
   headers: Headers;
 };
 
@@ -487,6 +508,11 @@ export type deleteBranchResponse204 = {
   status: 204
 }
 
+export type deleteBranchResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteBranchResponse404 = {
   data: ErrorResponse
   status: 404
@@ -505,7 +531,7 @@ export type deleteBranchResponse503 = {
 export type deleteBranchResponseSuccess = (deleteBranchResponse204) & {
   headers: Headers;
 };
-export type deleteBranchResponseError = (deleteBranchResponse404 | deleteBranchResponse500 | deleteBranchResponse503) & {
+export type deleteBranchResponseError = (deleteBranchResponse401 | deleteBranchResponse404 | deleteBranchResponse500 | deleteBranchResponse503) & {
   headers: Headers;
 };
 
@@ -540,6 +566,11 @@ export type listRegionsResponse200 = {
   status: 200
 }
 
+export type listRegionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listRegionsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -553,7 +584,7 @@ export type listRegionsResponse503 = {
 export type listRegionsResponseSuccess = (listRegionsResponse200) & {
   headers: Headers;
 };
-export type listRegionsResponseError = (listRegionsResponse500 | listRegionsResponse503) & {
+export type listRegionsResponseError = (listRegionsResponse401 | listRegionsResponse500 | listRegionsResponse503) & {
   headers: Headers;
 };
 
@@ -593,6 +624,11 @@ export type createRegionResponse400 = {
   status: 400
 }
 
+export type createRegionResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createRegionResponse500 = {
   data: ErrorResponse
   status: 500
@@ -606,7 +642,7 @@ export type createRegionResponse503 = {
 export type createRegionResponseSuccess = (createRegionResponse201) & {
   headers: Headers;
 };
-export type createRegionResponseError = (createRegionResponse400 | createRegionResponse500 | createRegionResponse503) & {
+export type createRegionResponseError = (createRegionResponse400 | createRegionResponse401 | createRegionResponse500 | createRegionResponse503) & {
   headers: Headers;
 };
 
@@ -642,6 +678,11 @@ export type getRegionOptionsResponse200 = {
   status: 200
 }
 
+export type getRegionOptionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getRegionOptionsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -655,7 +696,7 @@ export type getRegionOptionsResponse503 = {
 export type getRegionOptionsResponseSuccess = (getRegionOptionsResponse200) & {
   headers: Headers;
 };
-export type getRegionOptionsResponseError = (getRegionOptionsResponse500 | getRegionOptionsResponse503) & {
+export type getRegionOptionsResponseError = (getRegionOptionsResponse401 | getRegionOptionsResponse500 | getRegionOptionsResponse503) & {
   headers: Headers;
 };
 
@@ -697,6 +738,11 @@ export type getRegionResponse200 = {
   status: 200
 }
 
+export type getRegionResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getRegionResponse404 = {
   data: ErrorResponse
   status: 404
@@ -715,7 +761,7 @@ export type getRegionResponse503 = {
 export type getRegionResponseSuccess = (getRegionResponse200) & {
   headers: Headers;
 };
-export type getRegionResponseError = (getRegionResponse404 | getRegionResponse500 | getRegionResponse503) & {
+export type getRegionResponseError = (getRegionResponse401 | getRegionResponse404 | getRegionResponse500 | getRegionResponse503) & {
   headers: Headers;
 };
 
@@ -755,6 +801,11 @@ export type updateRegionResponse400 = {
   status: 400
 }
 
+export type updateRegionResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateRegionResponse404 = {
   data: ErrorResponse
   status: 404
@@ -773,7 +824,7 @@ export type updateRegionResponse503 = {
 export type updateRegionResponseSuccess = (updateRegionResponse200) & {
   headers: Headers;
 };
-export type updateRegionResponseError = (updateRegionResponse400 | updateRegionResponse404 | updateRegionResponse500 | updateRegionResponse503) & {
+export type updateRegionResponseError = (updateRegionResponse400 | updateRegionResponse401 | updateRegionResponse404 | updateRegionResponse500 | updateRegionResponse503) & {
   headers: Headers;
 };
 
@@ -810,6 +861,11 @@ export type deleteRegionResponse204 = {
   status: 204
 }
 
+export type deleteRegionResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteRegionResponse404 = {
   data: ErrorResponse
   status: 404
@@ -828,7 +884,7 @@ export type deleteRegionResponse503 = {
 export type deleteRegionResponseSuccess = (deleteRegionResponse204) & {
   headers: Headers;
 };
-export type deleteRegionResponseError = (deleteRegionResponse404 | deleteRegionResponse500 | deleteRegionResponse503) & {
+export type deleteRegionResponseError = (deleteRegionResponse401 | deleteRegionResponse404 | deleteRegionResponse500 | deleteRegionResponse503) & {
   headers: Headers;
 };
 
@@ -863,6 +919,11 @@ export type listProductsResponse200 = {
   status: 200
 }
 
+export type listProductsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listProductsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -876,7 +937,7 @@ export type listProductsResponse503 = {
 export type listProductsResponseSuccess = (listProductsResponse200) & {
   headers: Headers;
 };
-export type listProductsResponseError = (listProductsResponse500 | listProductsResponse503) & {
+export type listProductsResponseError = (listProductsResponse401 | listProductsResponse500 | listProductsResponse503) & {
   headers: Headers;
 };
 
@@ -916,6 +977,11 @@ export type createProductResponse400 = {
   status: 400
 }
 
+export type createProductResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createProductResponse500 = {
   data: ErrorResponse
   status: 500
@@ -929,7 +995,7 @@ export type createProductResponse503 = {
 export type createProductResponseSuccess = (createProductResponse201) & {
   headers: Headers;
 };
-export type createProductResponseError = (createProductResponse400 | createProductResponse500 | createProductResponse503) & {
+export type createProductResponseError = (createProductResponse400 | createProductResponse401 | createProductResponse500 | createProductResponse503) & {
   headers: Headers;
 };
 
@@ -965,6 +1031,11 @@ export type getProductResponse200 = {
   status: 200
 }
 
+export type getProductResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getProductResponse404 = {
   data: ErrorResponse
   status: 404
@@ -983,7 +1054,7 @@ export type getProductResponse503 = {
 export type getProductResponseSuccess = (getProductResponse200) & {
   headers: Headers;
 };
-export type getProductResponseError = (getProductResponse404 | getProductResponse500 | getProductResponse503) & {
+export type getProductResponseError = (getProductResponse401 | getProductResponse404 | getProductResponse500 | getProductResponse503) & {
   headers: Headers;
 };
 
@@ -1023,6 +1094,11 @@ export type updateProductResponse400 = {
   status: 400
 }
 
+export type updateProductResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateProductResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1041,7 +1117,7 @@ export type updateProductResponse503 = {
 export type updateProductResponseSuccess = (updateProductResponse200) & {
   headers: Headers;
 };
-export type updateProductResponseError = (updateProductResponse400 | updateProductResponse404 | updateProductResponse500 | updateProductResponse503) & {
+export type updateProductResponseError = (updateProductResponse400 | updateProductResponse401 | updateProductResponse404 | updateProductResponse500 | updateProductResponse503) & {
   headers: Headers;
 };
 
@@ -1078,6 +1154,11 @@ export type deleteProductResponse204 = {
   status: 204
 }
 
+export type deleteProductResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteProductResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1096,7 +1177,7 @@ export type deleteProductResponse503 = {
 export type deleteProductResponseSuccess = (deleteProductResponse204) & {
   headers: Headers;
 };
-export type deleteProductResponseError = (deleteProductResponse404 | deleteProductResponse500 | deleteProductResponse503) & {
+export type deleteProductResponseError = (deleteProductResponse401 | deleteProductResponse404 | deleteProductResponse500 | deleteProductResponse503) & {
   headers: Headers;
 };
 
@@ -1131,6 +1212,11 @@ export type listFeesResponse200 = {
   status: 200
 }
 
+export type listFeesResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listFeesResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1144,7 +1230,7 @@ export type listFeesResponse503 = {
 export type listFeesResponseSuccess = (listFeesResponse200) & {
   headers: Headers;
 };
-export type listFeesResponseError = (listFeesResponse500 | listFeesResponse503) & {
+export type listFeesResponseError = (listFeesResponse401 | listFeesResponse500 | listFeesResponse503) & {
   headers: Headers;
 };
 
@@ -1184,6 +1270,11 @@ export type createFeeResponse400 = {
   status: 400
 }
 
+export type createFeeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createFeeResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1197,7 +1288,7 @@ export type createFeeResponse503 = {
 export type createFeeResponseSuccess = (createFeeResponse201) & {
   headers: Headers;
 };
-export type createFeeResponseError = (createFeeResponse400 | createFeeResponse500 | createFeeResponse503) & {
+export type createFeeResponseError = (createFeeResponse400 | createFeeResponse401 | createFeeResponse500 | createFeeResponse503) & {
   headers: Headers;
 };
 
@@ -1233,6 +1324,11 @@ export type getFeeResponse200 = {
   status: 200
 }
 
+export type getFeeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getFeeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1251,7 +1347,7 @@ export type getFeeResponse503 = {
 export type getFeeResponseSuccess = (getFeeResponse200) & {
   headers: Headers;
 };
-export type getFeeResponseError = (getFeeResponse404 | getFeeResponse500 | getFeeResponse503) & {
+export type getFeeResponseError = (getFeeResponse401 | getFeeResponse404 | getFeeResponse500 | getFeeResponse503) & {
   headers: Headers;
 };
 
@@ -1291,6 +1387,11 @@ export type updateFeeResponse400 = {
   status: 400
 }
 
+export type updateFeeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateFeeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1314,7 +1415,7 @@ export type updateFeeResponse503 = {
 export type updateFeeResponseSuccess = (updateFeeResponse200) & {
   headers: Headers;
 };
-export type updateFeeResponseError = (updateFeeResponse400 | updateFeeResponse404 | updateFeeResponse409 | updateFeeResponse500 | updateFeeResponse503) & {
+export type updateFeeResponseError = (updateFeeResponse400 | updateFeeResponse401 | updateFeeResponse404 | updateFeeResponse409 | updateFeeResponse500 | updateFeeResponse503) & {
   headers: Headers;
 };
 
@@ -1351,6 +1452,11 @@ export type deleteFeeResponse204 = {
   status: 204
 }
 
+export type deleteFeeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteFeeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1369,7 +1475,7 @@ export type deleteFeeResponse503 = {
 export type deleteFeeResponseSuccess = (deleteFeeResponse204) & {
   headers: Headers;
 };
-export type deleteFeeResponseError = (deleteFeeResponse404 | deleteFeeResponse500 | deleteFeeResponse503) & {
+export type deleteFeeResponseError = (deleteFeeResponse401 | deleteFeeResponse404 | deleteFeeResponse500 | deleteFeeResponse503) & {
   headers: Headers;
 };
 
@@ -1405,7 +1511,7 @@ export type listPricingPlansResponse200 = {
 }
 
 export type listPricingPlansResponse401 = {
-  data: void
+  data: InvitationUnauthorizedResponse
   status: 401
 }
 
@@ -1462,6 +1568,11 @@ export type createPricingPlanResponse400 = {
   status: 400
 }
 
+export type createPricingPlanResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createPricingPlanResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1475,7 +1586,7 @@ export type createPricingPlanResponse503 = {
 export type createPricingPlanResponseSuccess = (createPricingPlanResponse201) & {
   headers: Headers;
 };
-export type createPricingPlanResponseError = (createPricingPlanResponse400 | createPricingPlanResponse500 | createPricingPlanResponse503) & {
+export type createPricingPlanResponseError = (createPricingPlanResponse400 | createPricingPlanResponse401 | createPricingPlanResponse500 | createPricingPlanResponse503) & {
   headers: Headers;
 };
 
@@ -1511,6 +1622,11 @@ export type getPricingPlanOptionsResponse200 = {
   status: 200
 }
 
+export type getPricingPlanOptionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getPricingPlanOptionsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1524,7 +1640,7 @@ export type getPricingPlanOptionsResponse503 = {
 export type getPricingPlanOptionsResponseSuccess = (getPricingPlanOptionsResponse200) & {
   headers: Headers;
 };
-export type getPricingPlanOptionsResponseError = (getPricingPlanOptionsResponse500 | getPricingPlanOptionsResponse503) & {
+export type getPricingPlanOptionsResponseError = (getPricingPlanOptionsResponse401 | getPricingPlanOptionsResponse500 | getPricingPlanOptionsResponse503) & {
   headers: Headers;
 };
 
@@ -1571,6 +1687,11 @@ export type getPricingPlanSecondaryOptionsResponse400 = {
   status: 400
 }
 
+export type getPricingPlanSecondaryOptionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getPricingPlanSecondaryOptionsResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1589,7 +1710,7 @@ export type getPricingPlanSecondaryOptionsResponse503 = {
 export type getPricingPlanSecondaryOptionsResponseSuccess = (getPricingPlanSecondaryOptionsResponse200) & {
   headers: Headers;
 };
-export type getPricingPlanSecondaryOptionsResponseError = (getPricingPlanSecondaryOptionsResponse400 | getPricingPlanSecondaryOptionsResponse404 | getPricingPlanSecondaryOptionsResponse500 | getPricingPlanSecondaryOptionsResponse503) & {
+export type getPricingPlanSecondaryOptionsResponseError = (getPricingPlanSecondaryOptionsResponse400 | getPricingPlanSecondaryOptionsResponse401 | getPricingPlanSecondaryOptionsResponse404 | getPricingPlanSecondaryOptionsResponse500 | getPricingPlanSecondaryOptionsResponse503) & {
   headers: Headers;
 };
 
@@ -1631,6 +1752,11 @@ export type getPricingPlanResponse200 = {
   status: 200
 }
 
+export type getPricingPlanResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getPricingPlanResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1649,7 +1775,7 @@ export type getPricingPlanResponse503 = {
 export type getPricingPlanResponseSuccess = (getPricingPlanResponse200) & {
   headers: Headers;
 };
-export type getPricingPlanResponseError = (getPricingPlanResponse404 | getPricingPlanResponse500 | getPricingPlanResponse503) & {
+export type getPricingPlanResponseError = (getPricingPlanResponse401 | getPricingPlanResponse404 | getPricingPlanResponse500 | getPricingPlanResponse503) & {
   headers: Headers;
 };
 
@@ -1689,6 +1815,11 @@ export type updatePricingPlanResponse400 = {
   status: 400
 }
 
+export type updatePricingPlanResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updatePricingPlanResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1707,7 +1838,7 @@ export type updatePricingPlanResponse503 = {
 export type updatePricingPlanResponseSuccess = (updatePricingPlanResponse200) & {
   headers: Headers;
 };
-export type updatePricingPlanResponseError = (updatePricingPlanResponse400 | updatePricingPlanResponse404 | updatePricingPlanResponse500 | updatePricingPlanResponse503) & {
+export type updatePricingPlanResponseError = (updatePricingPlanResponse400 | updatePricingPlanResponse401 | updatePricingPlanResponse404 | updatePricingPlanResponse500 | updatePricingPlanResponse503) & {
   headers: Headers;
 };
 
@@ -1744,6 +1875,11 @@ export type deletePricingPlanResponse204 = {
   status: 204
 }
 
+export type deletePricingPlanResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deletePricingPlanResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1762,7 +1898,7 @@ export type deletePricingPlanResponse503 = {
 export type deletePricingPlanResponseSuccess = (deletePricingPlanResponse204) & {
   headers: Headers;
 };
-export type deletePricingPlanResponseError = (deletePricingPlanResponse404 | deletePricingPlanResponse500 | deletePricingPlanResponse503) & {
+export type deletePricingPlanResponseError = (deletePricingPlanResponse401 | deletePricingPlanResponse404 | deletePricingPlanResponse500 | deletePricingPlanResponse503) & {
   headers: Headers;
 };
 
@@ -1797,6 +1933,11 @@ export type listAttributesResponse200 = {
   status: 200
 }
 
+export type listAttributesResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listAttributesResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1810,7 +1951,7 @@ export type listAttributesResponse503 = {
 export type listAttributesResponseSuccess = (listAttributesResponse200) & {
   headers: Headers;
 };
-export type listAttributesResponseError = (listAttributesResponse500 | listAttributesResponse503) & {
+export type listAttributesResponseError = (listAttributesResponse401 | listAttributesResponse500 | listAttributesResponse503) & {
   headers: Headers;
 };
 
@@ -1850,6 +1991,11 @@ export type createAttributeResponse400 = {
   status: 400
 }
 
+export type createAttributeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createAttributeResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1863,7 +2009,7 @@ export type createAttributeResponse503 = {
 export type createAttributeResponseSuccess = (createAttributeResponse201) & {
   headers: Headers;
 };
-export type createAttributeResponseError = (createAttributeResponse400 | createAttributeResponse500 | createAttributeResponse503) & {
+export type createAttributeResponseError = (createAttributeResponse400 | createAttributeResponse401 | createAttributeResponse500 | createAttributeResponse503) & {
   headers: Headers;
 };
 
@@ -1899,6 +2045,11 @@ export type getAttributeResponse200 = {
   status: 200
 }
 
+export type getAttributeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getAttributeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1917,7 +2068,7 @@ export type getAttributeResponse503 = {
 export type getAttributeResponseSuccess = (getAttributeResponse200) & {
   headers: Headers;
 };
-export type getAttributeResponseError = (getAttributeResponse404 | getAttributeResponse500 | getAttributeResponse503) & {
+export type getAttributeResponseError = (getAttributeResponse401 | getAttributeResponse404 | getAttributeResponse500 | getAttributeResponse503) & {
   headers: Headers;
 };
 
@@ -1957,6 +2108,11 @@ export type updateAttributeResponse400 = {
   status: 400
 }
 
+export type updateAttributeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateAttributeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -1980,7 +2136,7 @@ export type updateAttributeResponse503 = {
 export type updateAttributeResponseSuccess = (updateAttributeResponse200) & {
   headers: Headers;
 };
-export type updateAttributeResponseError = (updateAttributeResponse400 | updateAttributeResponse404 | updateAttributeResponse409 | updateAttributeResponse500 | updateAttributeResponse503) & {
+export type updateAttributeResponseError = (updateAttributeResponse400 | updateAttributeResponse401 | updateAttributeResponse404 | updateAttributeResponse409 | updateAttributeResponse500 | updateAttributeResponse503) & {
   headers: Headers;
 };
 
@@ -2017,6 +2173,11 @@ export type deleteAttributeResponse204 = {
   status: 204
 }
 
+export type deleteAttributeResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteAttributeResponse404 = {
   data: ErrorResponse
   status: 404
@@ -2035,7 +2196,7 @@ export type deleteAttributeResponse503 = {
 export type deleteAttributeResponseSuccess = (deleteAttributeResponse204) & {
   headers: Headers;
 };
-export type deleteAttributeResponseError = (deleteAttributeResponse404 | deleteAttributeResponse500 | deleteAttributeResponse503) & {
+export type deleteAttributeResponseError = (deleteAttributeResponse401 | deleteAttributeResponse404 | deleteAttributeResponse500 | deleteAttributeResponse503) & {
   headers: Headers;
 };
 
@@ -2069,13 +2230,20 @@ export type getSimulatorDateResponse200 = {
   data: SimulatorDate
   status: 200
 }
+
+export type getSimulatorDateResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
     
 export type getSimulatorDateResponseSuccess = (getSimulatorDateResponse200) & {
   headers: Headers;
 };
-;
+export type getSimulatorDateResponseError = (getSimulatorDateResponse401) & {
+  headers: Headers;
+};
 
-export type getSimulatorDateResponse = (getSimulatorDateResponseSuccess)
+export type getSimulatorDateResponse = (getSimulatorDateResponseSuccess | getSimulatorDateResponseError)
 
 export const getGetSimulatorDateUrl = () => {
 
@@ -2110,11 +2278,16 @@ export type setSimulatorDateResponse400 = {
   data: ErrorResponse
   status: 400
 }
+
+export type setSimulatorDateResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
     
 export type setSimulatorDateResponseSuccess = (setSimulatorDateResponse200) & {
   headers: Headers;
 };
-export type setSimulatorDateResponseError = (setSimulatorDateResponse400) & {
+export type setSimulatorDateResponseError = (setSimulatorDateResponse400 | setSimulatorDateResponse401) & {
   headers: Headers;
 };
 
@@ -2150,6 +2323,11 @@ export type getSimulatorOptionsResponse200 = {
   status: 200
 }
 
+export type getSimulatorOptionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getSimulatorOptionsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -2163,7 +2341,7 @@ export type getSimulatorOptionsResponse503 = {
 export type getSimulatorOptionsResponseSuccess = (getSimulatorOptionsResponse200) & {
   headers: Headers;
 };
-export type getSimulatorOptionsResponseError = (getSimulatorOptionsResponse500 | getSimulatorOptionsResponse503) & {
+export type getSimulatorOptionsResponseError = (getSimulatorOptionsResponse401 | getSimulatorOptionsResponse500 | getSimulatorOptionsResponse503) & {
   headers: Headers;
 };
 
@@ -2198,6 +2376,11 @@ export type listReasonsResponse200 = {
   status: 200
 }
 
+export type listReasonsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type listReasonsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -2211,7 +2394,7 @@ export type listReasonsResponse503 = {
 export type listReasonsResponseSuccess = (listReasonsResponse200) & {
   headers: Headers;
 };
-export type listReasonsResponseError = (listReasonsResponse500 | listReasonsResponse503) & {
+export type listReasonsResponseError = (listReasonsResponse401 | listReasonsResponse500 | listReasonsResponse503) & {
   headers: Headers;
 };
 
@@ -2251,6 +2434,11 @@ export type createReasonResponse400 = {
   status: 400
 }
 
+export type createReasonResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type createReasonResponse500 = {
   data: ErrorResponse
   status: 500
@@ -2264,7 +2452,7 @@ export type createReasonResponse503 = {
 export type createReasonResponseSuccess = (createReasonResponse201) & {
   headers: Headers;
 };
-export type createReasonResponseError = (createReasonResponse400 | createReasonResponse500 | createReasonResponse503) & {
+export type createReasonResponseError = (createReasonResponse400 | createReasonResponse401 | createReasonResponse500 | createReasonResponse503) & {
   headers: Headers;
 };
 
@@ -2300,6 +2488,11 @@ export type getReasonOptionsResponse200 = {
   status: 200
 }
 
+export type getReasonOptionsResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getReasonOptionsResponse500 = {
   data: ErrorResponse
   status: 500
@@ -2313,7 +2506,7 @@ export type getReasonOptionsResponse503 = {
 export type getReasonOptionsResponseSuccess = (getReasonOptionsResponse200) & {
   headers: Headers;
 };
-export type getReasonOptionsResponseError = (getReasonOptionsResponse500 | getReasonOptionsResponse503) & {
+export type getReasonOptionsResponseError = (getReasonOptionsResponse401 | getReasonOptionsResponse500 | getReasonOptionsResponse503) & {
   headers: Headers;
 };
 
@@ -2348,6 +2541,11 @@ export type getReasonResponse200 = {
   status: 200
 }
 
+export type getReasonResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type getReasonResponse404 = {
   data: ErrorResponse
   status: 404
@@ -2366,7 +2564,7 @@ export type getReasonResponse503 = {
 export type getReasonResponseSuccess = (getReasonResponse200) & {
   headers: Headers;
 };
-export type getReasonResponseError = (getReasonResponse404 | getReasonResponse500 | getReasonResponse503) & {
+export type getReasonResponseError = (getReasonResponse401 | getReasonResponse404 | getReasonResponse500 | getReasonResponse503) & {
   headers: Headers;
 };
 
@@ -2406,6 +2604,11 @@ export type updateReasonResponse400 = {
   status: 400
 }
 
+export type updateReasonResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type updateReasonResponse404 = {
   data: ErrorResponse
   status: 404
@@ -2429,7 +2632,7 @@ export type updateReasonResponse503 = {
 export type updateReasonResponseSuccess = (updateReasonResponse200) & {
   headers: Headers;
 };
-export type updateReasonResponseError = (updateReasonResponse400 | updateReasonResponse404 | updateReasonResponse409 | updateReasonResponse500 | updateReasonResponse503) & {
+export type updateReasonResponseError = (updateReasonResponse400 | updateReasonResponse401 | updateReasonResponse404 | updateReasonResponse409 | updateReasonResponse500 | updateReasonResponse503) & {
   headers: Headers;
 };
 
@@ -2466,6 +2669,11 @@ export type deleteReasonResponse204 = {
   status: 204
 }
 
+export type deleteReasonResponse401 = {
+  data: InvitationUnauthorizedResponse
+  status: 401
+}
+
 export type deleteReasonResponse404 = {
   data: ErrorResponse
   status: 404
@@ -2484,7 +2692,7 @@ export type deleteReasonResponse503 = {
 export type deleteReasonResponseSuccess = (deleteReasonResponse204) & {
   headers: Headers;
 };
-export type deleteReasonResponseError = (deleteReasonResponse404 | deleteReasonResponse500 | deleteReasonResponse503) & {
+export type deleteReasonResponseError = (deleteReasonResponse401 | deleteReasonResponse404 | deleteReasonResponse500 | deleteReasonResponse503) & {
   headers: Headers;
 };
 
