@@ -19,6 +19,11 @@ import type {
   GetPricingPlanOptionsParams,
   GetPricingPlanSecondaryOptionsParams,
   GetRegionOptionsParams,
+  InvitationCreateRequest,
+  InvitationCreateResponse,
+  InvitationDeleteRequest,
+  InvitationListItem,
+  InvitationTokenRequest,
   PricingPlanDetailResponse,
   PricingPlanListItem,
   PricingPlanOptions,
@@ -40,6 +45,225 @@ import type {
 } from './models';
 
 import { backendMutator } from '../../utils/apiMutator';
+/**
+ * Creates a reusable invitation valid for 90 days and returns its Dashboard URL.
+ * @summary Create an invitation
+ */
+export type createInvitationResponse201 = {
+  data: InvitationCreateResponse
+  status: 201
+}
+
+export type createInvitationResponse400 = {
+  data: ErrorResponse
+  status: 400
+}
+
+export type createInvitationResponse401 = {
+  data: void
+  status: 401
+}
+
+export type createInvitationResponse500 = {
+  data: ErrorResponse
+  status: 500
+}
+
+export type createInvitationResponseSuccess = (createInvitationResponse201) & {
+  headers: Headers;
+};
+export type createInvitationResponseError = (createInvitationResponse400 | createInvitationResponse401 | createInvitationResponse500) & {
+  headers: Headers;
+};
+
+export type createInvitationResponse = (createInvitationResponseSuccess | createInvitationResponseError)
+
+export const getCreateInvitationUrl = () => {
+
+
+
+
+  return `/api/v1/invitations/create`
+}
+
+export const createInvitation = async (invitationCreateRequest: InvitationCreateRequest, options?: RequestInit): Promise<createInvitationResponse> => {
+
+  return backendMutator<createInvitationResponse>(getCreateInvitationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      invitationCreateRequest,)
+  }
+);}
+
+
+
+/**
+ * Returns invitation metadata. Credentials and invitation URLs are omitted.
+ * @summary List invitation status and latest access
+ */
+export type listInvitationsResponse200 = {
+  data: InvitationListItem[]
+  status: 200
+}
+
+export type listInvitationsResponse401 = {
+  data: void
+  status: 401
+}
+
+export type listInvitationsResponse500 = {
+  data: ErrorResponse
+  status: 500
+}
+
+export type listInvitationsResponseSuccess = (listInvitationsResponse200) & {
+  headers: Headers;
+};
+export type listInvitationsResponseError = (listInvitationsResponse401 | listInvitationsResponse500) & {
+  headers: Headers;
+};
+
+export type listInvitationsResponse = (listInvitationsResponseSuccess | listInvitationsResponseError)
+
+export const getListInvitationsUrl = () => {
+
+
+
+
+  return `/api/v1/invitations/list`
+}
+
+export const listInvitations = async ( options?: RequestInit): Promise<listInvitationsResponse> => {
+
+  return backendMutator<listInvitationsResponse>(getListInvitationsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+/**
+ * Marks the invitation revoked and retains its metadata and access timestamp.
+ * @summary Revoke an invitation
+ */
+export type deleteInvitationResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteInvitationResponse400 = {
+  data: ErrorResponse
+  status: 400
+}
+
+export type deleteInvitationResponse401 = {
+  data: void
+  status: 401
+}
+
+export type deleteInvitationResponse404 = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteInvitationResponse500 = {
+  data: ErrorResponse
+  status: 500
+}
+
+export type deleteInvitationResponseSuccess = (deleteInvitationResponse204) & {
+  headers: Headers;
+};
+export type deleteInvitationResponseError = (deleteInvitationResponse400 | deleteInvitationResponse401 | deleteInvitationResponse404 | deleteInvitationResponse500) & {
+  headers: Headers;
+};
+
+export type deleteInvitationResponse = (deleteInvitationResponseSuccess | deleteInvitationResponseError)
+
+export const getDeleteInvitationUrl = () => {
+
+
+
+
+  return `/api/v1/invitations/delete`
+}
+
+export const deleteInvitation = async (invitationDeleteRequest: InvitationDeleteRequest, options?: RequestInit): Promise<deleteInvitationResponse> => {
+
+  return backendMutator<deleteInvitationResponse>(getDeleteInvitationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      invitationDeleteRequest,)
+  }
+);}
+
+
+
+/**
+ * Validates the invitation token and records access using the current server UTC time. Issues an unsigned invitation cookie containing the same token. The cookie uses Secure, HttpOnly, SameSite=Lax, Path=/api, and host-only scope. It expires no later than the invitation. Opening or previewing the invitation URL alone does not record access.
+ * @summary Confirm invitation access
+ */
+export type enterInvitationResponse204 = {
+  data: void
+  status: 204
+}
+
+export type enterInvitationResponse400 = {
+  data: ErrorResponse
+  status: 400
+}
+
+export type enterInvitationResponse401 = {
+  data: void
+  status: 401
+}
+
+export type enterInvitationResponse500 = {
+  data: ErrorResponse
+  status: 500
+}
+
+export type enterInvitationResponseSuccess = (enterInvitationResponse204) & {
+  headers: Headers;
+};
+export type enterInvitationResponseError = (enterInvitationResponse400 | enterInvitationResponse401 | enterInvitationResponse500) & {
+  headers: Headers;
+};
+
+export type enterInvitationResponse = (enterInvitationResponseSuccess | enterInvitationResponseError)
+
+export const getEnterInvitationUrl = () => {
+
+
+
+
+  return `/api/v1/invitations/enter`
+}
+
+export const enterInvitation = async (invitationTokenRequest: InvitationTokenRequest, options?: RequestInit): Promise<enterInvitationResponse> => {
+
+  return backendMutator<enterInvitationResponse>(getEnterInvitationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      invitationTokenRequest,)
+  }
+);}
+
+
+
 /**
  * @summary List all branches
  */

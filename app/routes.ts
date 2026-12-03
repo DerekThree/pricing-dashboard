@@ -6,6 +6,7 @@ import {
 } from "@react-router/dev/routes";
 
 export const routeUrls = {
+  welcome: "/welcome",
   accountAttributes: "/account-attributes",
   branches: "/branches",
   eligibilityReasons: "/eligibility-reasons",
@@ -17,8 +18,9 @@ export const routeUrls = {
 } as const;
 
 export default [
+  index("routes/LoginPage.tsx"),
   layout("routes/layout/index.tsx", [
-    index("routes/pricingPlans/list.tsx", { id: "index" }),
+    route("welcome", "routes/WelcomePage.tsx"),
     route("account-attributes", "routes/accountAttributes/list.tsx"),
     route("account-attributes/:operation/:id?", "routes/accountAttributes/crud.tsx"),
     route("branches", "routes/branches/list.tsx"),

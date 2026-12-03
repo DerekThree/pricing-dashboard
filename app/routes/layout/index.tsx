@@ -16,6 +16,7 @@ type SidebarLink = {
 
 function Sidebar() {
   const items: SidebarLink[] = [
+    { id: "welcome", label: "Welcome", path: routeUrls.welcome },
     { id: "branches", label: "Branches", path: routeUrls.branches, hasDividerBefore: true },
     { id: "regions", label: "Regions", path: routeUrls.regions },
     { id: "products", label: "Products", path: routeUrls.products },
@@ -27,7 +28,7 @@ function Sidebar() {
   ];
   const navigate = useNavigate();
   const location = useLocation();
-  const activePath = location.pathname === "/" ? routeUrls.pricingPlans : location.pathname;
+  const activePath = location.pathname;
   const isActive = (path: string) =>
     activePath === path || activePath.startsWith(`${path}/`);
 
