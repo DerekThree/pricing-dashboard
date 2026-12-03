@@ -1,7 +1,7 @@
 import { getApiUrl, type ApiProvider } from "../config/api";
 
 export function backendMutator<TResponse>(url: string, init?: RequestInit) {
-  return apiMutator<TResponse>(url, init, "BACKEND_API_URL");
+  return apiMutator<TResponse>(url, { credentials: "include", ...init }, "BACKEND_API_URL");
 }
 
 export function accountProcessorMutator<TResponse>(url: string, init?: RequestInit) {

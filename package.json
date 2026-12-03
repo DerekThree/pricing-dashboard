@@ -8,7 +8,7 @@
     "dev": "react-router dev",
     "generate:api": "npm run clean:api && orval",
     "generate:transaction-batch": "node scripts/generate-transaction-batch.mjs",
-    "start": "sirv build/client --single --host 0.0.0.0 --port 5173",
+    "start": "sirv build/client --single --host 0.0.0.0 --port 5173 --quiet",
     "test:browser": "playwright test",
     "typecheck": "react-router typegen && tsc"
   },

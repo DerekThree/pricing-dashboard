@@ -224,7 +224,7 @@ export type enterInvitationResponse400 = {
 }
 
 export type enterInvitationResponse401 = {
-  data: void
+  data: ErrorResponse
   status: 401
 }
 
@@ -1404,6 +1404,11 @@ export type listPricingPlansResponse200 = {
   status: 200
 }
 
+export type listPricingPlansResponse401 = {
+  data: void
+  status: 401
+}
+
 export type listPricingPlansResponse500 = {
   data: ErrorResponse
   status: 500
@@ -1417,7 +1422,7 @@ export type listPricingPlansResponse503 = {
 export type listPricingPlansResponseSuccess = (listPricingPlansResponse200) & {
   headers: Headers;
 };
-export type listPricingPlansResponseError = (listPricingPlansResponse500 | listPricingPlansResponse503) & {
+export type listPricingPlansResponseError = (listPricingPlansResponse401 | listPricingPlansResponse500 | listPricingPlansResponse503) & {
   headers: Headers;
 };
 
