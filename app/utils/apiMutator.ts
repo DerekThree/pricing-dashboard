@@ -5,7 +5,11 @@ export function backendMutator<TResponse>(url: string, init?: RequestInit) {
 }
 
 export function accountProcessorMutator<TResponse>(url: string, init?: RequestInit) {
-  return apiMutator<TResponse>(url, init, "ACCOUNT_PROCESSOR_API_URL");
+  return apiMutator<TResponse>(
+    url,
+    { credentials: "include", ...init },
+    "ACCOUNT_PROCESSOR_API_URL",
+  );
 }
 
 async function apiMutator<TResponse>(

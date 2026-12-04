@@ -13,7 +13,7 @@ import type {
 
 import { accountProcessorMutator } from '../../utils/apiMutator';
 /**
- * Bodyless wake-up; pending batches are discovered from the Recommendation Store.
+ * Private, bodyless wake-up. Pending batches are discovered from the Recommendation Store.
  * @summary Signal that recommendations may be available
  */
 export type wakeUpResponse202 = {
@@ -62,6 +62,11 @@ export type postBatchResponse400 = {
   status: 400
 }
 
+export type postBatchResponse401 = {
+  data: ErrorResponse
+  status: 401
+}
+
 export type postBatchResponse409 = {
   data: ErrorResponse
   status: 409
@@ -75,7 +80,7 @@ export type postBatchResponse503 = {
 export type postBatchResponseSuccess = (postBatchResponse202) & {
   headers: Headers;
 };
-export type postBatchResponseError = (postBatchResponse400 | postBatchResponse409 | postBatchResponse503) & {
+export type postBatchResponseError = (postBatchResponse400 | postBatchResponse401 | postBatchResponse409 | postBatchResponse503) & {
   headers: Headers;
 };
 

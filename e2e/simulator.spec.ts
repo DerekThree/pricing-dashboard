@@ -420,8 +420,19 @@ for (const configuration of ["native", "runtime", "same-origin"] as const) {
   test(`routes every Account and locks acceptance until Reset (${configuration})`, async ({
     page,
     baseURL,
+    context,
   }) => {
     const appOrigin = new URL(baseURL!).origin;
+    const invitation = "A".repeat(43);
+    await context.addCookies([{
+      name: "invitation",
+      value: invitation,
+      domain: new URL(appOrigin).hostname,
+      path: "/api",
+      httpOnly: true,
+      secure: true,
+      sameSite: "Lax",
+    }]);
     let resultSocket: WebSocketRoute | undefined;
     const resultRequests: string[] = [];
     await page.routeWebSocket("**/api/v1/mock/txn/batches", (socket) => {
@@ -507,6 +518,7 @@ for (const configuration of ["native", "runtime", "same-origin"] as const) {
     await page.route("**/api/v1/mock/acc/batch", async (route) => {
       expect(route.request().url()).toBe(`${processorOrigin}/api/v1/mock/acc/batch`);
       expect(route.request().method()).toBe("POST");
+      expect(await route.request().headerValue("cookie")).toBe(`invitation=${invitation}`);
       requests.push(route.request().postDataJSON() as BatchRequest);
       await acceptanceReady;
       await route.fulfill({
@@ -794,6 +806,7 @@ test("retries corrected Batch drafts with the same ID after HTTP and transport f
   const requests: BatchRequest[] = [];
   const failures = [
     { status: 400, code: "INVALID_BATCH", message: "Invalid Batch" },
+    { status: 401, code: "UNAUTHORIZED", message: "Unauthorized" },
     { status: 409, code: "SUBMISSION_CONFLICT", message: "Submission conflict" },
     { status: 503, code: "ACCOUNT_STORE_UNAVAILABLE", message: "Batch unavailable" },
     { transport: "failed" },
