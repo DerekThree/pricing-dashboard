@@ -151,8 +151,8 @@ export const listInvitations = async ( options?: RequestInit): Promise<listInvit
 
 
 /**
- * Marks the invitation revoked and retains its metadata and access timestamp.
- * @summary Revoke an invitation
+ * Deletes the invitation and its metadata, invalidating its link and cookies.
+ * @summary Delete an invitation
  */
 export type deleteInvitationResponse204 = {
   data: void

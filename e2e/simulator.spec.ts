@@ -451,10 +451,10 @@ for (const configuration of ["native", "runtime", "same-origin"] as const) {
           ? {
             BACKEND_API_URL: "http://127.0.0.1:19080/",
             ACCOUNT_PROCESSOR_API_URL: "http://127.0.0.1:19081/",
-            TRANSACTION_PROCESSOR_WS_URL: "ws://127.0.0.1:19081/api/v1/mock/txn/batches",
+            TXN_PROCESSOR_WS_URL: "ws://127.0.0.1:19081/api/v1/mock/txn/batches",
           }
           : {
-            BACKEND_API_URL: "", ACCOUNT_PROCESSOR_API_URL: "", TRANSACTION_PROCESSOR_WS_URL: "",
+            BACKEND_API_URL: "", ACCOUNT_PROCESSOR_API_URL: "", TXN_PROCESSOR_WS_URL: "",
           };
       }, configuration);
     }

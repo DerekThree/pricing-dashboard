@@ -3,16 +3,16 @@ declare global {
     __APP_CONFIG__?: {
       BACKEND_API_URL?: string;
       ACCOUNT_PROCESSOR_API_URL?: string;
-      TRANSACTION_PROCESSOR_WS_URL?: string;
+      TXN_PROCESSOR_WS_URL?: string;
       TXN_PROCESSOR_WS_RECONNECT_DELAY_MS?: string;
     };
   }
 }
 
 export function getTransactionBatchesUrl() {
-  const configured = window.__APP_CONFIG__?.TRANSACTION_PROCESSOR_WS_URL ??
+  const configured = window.__APP_CONFIG__?.TXN_PROCESSOR_WS_URL ??
     (import.meta.env.DEV
-      ? import.meta.env.TRANSACTION_PROCESSOR_WS_URL ?? "ws://localhost:8081/api/v1/mock/txn/batches"
+      ? import.meta.env.TXN_PROCESSOR_WS_URL ?? "ws://localhost:8081/api/v1/mock/txn/batches"
       : "");
 
   if (configured) {

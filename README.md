@@ -28,7 +28,7 @@ The Mock Server's `asyncapi.yaml` references this provider-owned schema.
 Dashboard CI checks out the schema from the Mock Server before generating the models for
 typechecking, browser tests, and the Docker image build.
 
-`TRANSACTION_PROCESSOR_WS_URL` supplies the full browser-visible WebSocket URL, independently of
+`TXN_PROCESSOR_WS_URL` supplies the full browser-visible WebSocket URL, independently of
 the HTTP providers, in native development or Docker's startup-generated `/config.js`.
 Development defaults to `ws://localhost:8081/api/v1/mock/txn/batches`. An empty runtime value,
 or an unset production value, uses `/api/v1/mock/txn/batches` on the Dashboard's current host,
