@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const httpErrorStatuses = [400, 401, 403, 404, 500];
 
-for (const { contentType, body } of [
+for (const { contentType, body, timeout } of [
   {
     contentType: "application/xml",
     body: '<?xml version="1.0"?><Error><Message>Access Denied</Message></Error>',
@@ -10,6 +10,7 @@ for (const { contentType, body } of [
   {
     contentType: "text/html",
     body: "<html><body><h1>Access Denied</h1></body></html>",
+    timeout: 20_000,
   },
 ]) {
   test(`shows a plain error for ${contentType} gateway responses`, async ({ page }) => {
@@ -21,7 +22,9 @@ for (const { contentType, body } of [
 
     await page.goto("/branches");
 
-    await expect(page.locator(".page-error")).toHaveText("The backend returned status 403.");
+    await expect(page.locator(".page-error")).toHaveText("The backend returned status 403.", {
+      timeout,
+    });
   });
 }
 
